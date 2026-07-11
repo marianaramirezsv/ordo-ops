@@ -1,0 +1,294 @@
+<title>ORDO — Parte semanal</title>
+<style>
+  :root{
+    --bg: #eeece3;
+    --bg-raised: #f7f5ee;
+    --ink: #26241f;
+    --ink-soft: #57534a;
+    --ink-faint: #8c887c;
+    --line: #d9d5c7;
+    --accent: #2c5753;
+    --accent-soft: #e2e9e6;
+    --ok: #3f7d52;
+    --ok-bg: #e5efe3;
+    --warn: #a8711f;
+    --warn-bg: #f4e9d4;
+    --crit: #a8402f;
+    --crit-bg: #f5e2dd;
+    --stamp-ink: #f7f5ee;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #1b1a17;
+      --bg-raised: #24221e;
+      --ink: #ece8dd;
+      --ink-soft: #b8b3a5;
+      --ink-faint: #7c786c;
+      --line: #3a372f;
+      --accent: #7fb3ac;
+      --accent-soft: #24322f;
+      --ok: #7fbd93;
+      --ok-bg: #1e2c22;
+      --warn: #d9a15c;
+      --warn-bg: #33290f;
+      --crit: #e2897a;
+      --crit-bg: #34201c;
+      --stamp-ink: #1b1a17;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #1b1a17; --bg-raised: #24221e; --ink: #ece8dd; --ink-soft: #b8b3a5; --ink-faint: #7c786c;
+    --line: #3a372f; --accent: #7fb3ac; --accent-soft: #24322f; --ok: #7fbd93; --ok-bg: #1e2c22;
+    --warn: #d9a15c; --warn-bg: #33290f; --crit: #e2897a; --crit-bg: #34201c; --stamp-ink: #1b1a17;
+  }
+  :root[data-theme="light"]{
+    --bg: #eeece3; --bg-raised: #f7f5ee; --ink: #26241f; --ink-soft: #57534a; --ink-faint: #8c887c;
+    --line: #d9d5c7; --accent: #2c5753; --accent-soft: #e2e9e6; --ok: #3f7d52; --ok-bg: #e5efe3;
+    --warn: #a8711f; --warn-bg: #f4e9d4; --crit: #a8402f; --crit-bg: #f5e2dd; --stamp-ink: #f7f5ee;
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .page{ max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  h1,h2,h3{ font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-weight: 600; text-wrap: balance; margin: 0; }
+  .num, td.num, .tabular{ font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; }
+
+  .stamp{
+    display:flex; align-items:center; gap:.75rem; padding:.6rem 1rem;
+    background: var(--accent); color: var(--stamp-ink); border-radius: 999px;
+    font-size: .85rem; letter-spacing:.02em; width: fit-content; margin-bottom: 1.75rem;
+  }
+  .stamp .dot{ width:.5rem; height:.5rem; border-radius:50%; background: currentColor; opacity:.85; flex:none; }
+
+  .masthead{ display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+  .masthead h1{ font-size: 1.9rem; }
+  .masthead .sub{ color: var(--ink-soft); font-size: .95rem; }
+
+  .verdict{
+    display:flex; align-items:center; gap:1rem; padding: 1.1rem 1.3rem; border-radius: 10px;
+    background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    margin-bottom: 2rem;
+  }
+  .verdict .badge{
+    font-family: Georgia, serif; font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color: var(--stamp-ink); background: var(--warn); padding:.35rem .7rem; border-radius: 999px; flex:none;
+  }
+  .verdict p{ margin:0; color: var(--ink-soft); font-size:.94rem; }
+
+  .weekview{ display:grid; grid-template-columns: repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:2.25rem; }
+  .weekview div{ background:var(--bg-raised); padding:1rem 1.1rem; }
+  .weekview .label{ font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); margin-bottom:.4rem; }
+  .weekview .val{ font-size:.92rem; color:var(--ink); }
+
+  section{ margin-bottom: 2.4rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.6rem; margin-bottom:.9rem; padding-left:.75rem; border-left: 3px solid var(--accent); }
+  .section-head h2{ font-size:1.05rem; }
+  .section-head .tag{ font-size:.72rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
+
+  .stat-row{ display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .9rem; }
+  .stat{ background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; }
+  .stat .k{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:.35rem;}
+  .stat .v{ font-size:1.3rem; }
+  .stat .band{ font-size:.78rem; color:var(--ink-soft); margin-top:.2rem; }
+
+  .meter-wrap{ background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }
+  .meter{ height:10px; border-radius:6px; background: var(--accent-soft); overflow:hidden; margin:.6rem 0; position:relative; }
+  .meter .fill{ height:100%; background: var(--accent); border-radius:6px 0 0 6px; }
+  .meter .mark{ position:absolute; top:-3px; bottom:-3px; width:2px; background: var(--warn); }
+  .meter-labels{ display:flex; justify-content:space-between; font-size:.78rem; color:var(--ink-soft); }
+
+  table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+  thead th{ text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); padding:.4rem .7rem; border-bottom:1px solid var(--line); font-weight:600; }
+  tbody td{ padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  tbody tr:last-child td{ border-bottom:none; }
+  .table-wrap{ overflow-x:auto; background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; }
+  .table-wrap table{ min-width: 480px; }
+
+  .pill{ display:inline-block; padding:.15rem .55rem; border-radius:999px; font-size:.74rem; font-weight:600; letter-spacing:.01em; }
+  .pill.ok{ background:var(--ok-bg); color:var(--ok); }
+  .pill.warn{ background:var(--warn-bg); color:var(--warn); }
+  .pill.crit{ background:var(--crit-bg); color:var(--crit); }
+  .pill.pending{ background:var(--accent-soft); color:var(--accent); }
+
+  .prose{ background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.3rem; font-size:.94rem; color:var(--ink-soft); }
+  .prose p{ margin: 0 0 .7rem; }
+  .prose p:last-child{ margin-bottom:0; }
+  .prose strong{ color: var(--ink); }
+
+  .objection{ border-left: 3px solid var(--crit); }
+  .objection .row{ margin-bottom:.85rem; }
+  .objection .row:last-child{ margin-bottom:0; }
+  .objection .k{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); display:block; margin-bottom:.25rem; }
+
+  .checklist{ display:flex; flex-direction:column; gap:1rem; }
+  .task{ background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; }
+  .task .head{ display:flex; align-items:center; gap:.6rem; margin-bottom:.55rem; flex-wrap:wrap; }
+  .task .num-badge{ font-family: Georgia, serif; font-weight:700; color:var(--accent); font-size:1rem; flex:none; }
+  .task .title{ font-weight:600; flex:1; min-width:200px; }
+  .chip{ font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; padding:.15rem .5rem; border-radius:5px; font-weight:700; flex:none; }
+  .chip.phone{ background:var(--warn-bg); color:var(--warn); }
+  .chip.pc{ background:var(--accent-soft); color:var(--accent); }
+  .task dl{ display:grid; grid-template-columns: max-content 1fr; gap:.35rem 1rem; font-size:.88rem; color:var(--ink-soft); margin:0; }
+  .task dt{ color:var(--ink-faint); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; padding-top:.15rem; }
+  .task dd{ margin:0; }
+  .task .script{ font-style:italic; }
+
+  footer{ margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--ink-faint); font-size:.82rem; }
+</style>
+
+<div class="page">
+
+  <div class="stamp"><span class="dot"></span>ORDO OK — generado sáb 2026-07-11 06:09 (COT)</div>
+
+  <div class="masthead">
+    <div>
+      <h1>Parte semanal — Ordo Hogar</h1>
+      <div class="sub">Test T-0 · día 4 de 7 · run semanal #1</div>
+    </div>
+    <div class="sub">ordohogar.com</div>
+  </div>
+
+  <div class="verdict">
+    <span class="badge">Atención</span>
+    <p>Sin breaker disparado — pero <strong>2 pedidos reales llevan &gt;20h sin fulfillment</strong> (backstop de 12h vencido) y el <strong>presupuesto de test se agotará ~2–3 días antes</strong> del veredicto del día 7.</p>
+  </div>
+
+  <div class="weekview">
+    <div>
+      <div class="label">Fase actual</div>
+      <div class="val">Test T-0 en vivo, día 4 de 7 (activado 7-jul 19:35). $267.935 / $350.000 consumido (76,6%).</div>
+    </div>
+    <div>
+      <div class="label">Qué falta</div>
+      <div class="val">10 ventas Shopify para gate P0 (hoy 2/10) — o llegar al día 7 (14/15-jul). El presupuesto se agota antes que el calendario (~12-jul).</div>
+    </div>
+    <div>
+      <div class="label">Decisiones esperando su OK</div>
+      <div class="val">Ninguna tranche todavía. Acción hoy: confirmar los 2 pedidos con backstop vencido (checklist #1).</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head"><h2>Embudo vs. banda esperada</h2><span class="tag">acumulado desde 7-jul</span></div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Clics (Meta, lifetime)</div><div class="v num">454</div><div class="band">banda 250–500</div></div>
+      <div class="stat"><div class="k">Pedidos confirmados</div><div class="v num">2</div><div class="band">banda 1–5 (≥4 fuerte)</div></div>
+      <div class="stat"><div class="k">CTR</div><div class="v num">2,58%</div></div>
+      <div class="stat"><div class="k">CPC</div><div class="v num">$590 COP</div></div>
+    </div>
+    <p class="sub" style="margin-top:.8rem; color:var(--ink-soft); font-size:.88rem;">Si el test terminara hoy: clasificación <strong>2–3 débil-viva</strong> (matriz día 7). Aún no es día 7 — falta ver si sube a ≥4 antes de que se agote el presupuesto.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Gasto vs. tope de test</h2></div>
+    <div class="meter-wrap">
+      <div class="meter">
+        <div class="fill" style="width:76.6%"></div>
+        <div class="mark" style="left:80%" title="AVISO-80"></div>
+      </div>
+      <div class="meter-labels"><span>$267.935 COP</span><span>tope test $350.000 · aviso-80 en $280.000</span></div>
+      <p style="margin:.9rem 0 0; font-size:.88rem; color:var(--ink-soft);">
+        Gasto hoy (parcial): <span class="num">$6.239 COP</span> — muy por debajo del breaker STOP-GASTO ($90.000). Ritmo de quema ≈ <span class="num">$77.876 COP/día</span>: al paso actual el tope de $350.000 se alcanza en ~1 día más (≈12-jul), 2–3 días antes del día 7. No existe un breaker que tope el gasto exactamente en $350.000 — sólo AVISO-80 a $280.000, que sólo notifica.
+      </p>
+      <p style="margin:.6rem 0 0; font-size:.88rem; color:var(--ink-soft);">Divergencia Meta vs. Shopify: 2 compras Meta / 2 pedidos confirmados = <strong style="color:var(--ok)">1,0x</strong> — sana, sin alerta de píxel.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>CPA vs. contribución entregado</h2><span class="tag">post-haircut · solo detal</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SKU</th><th>Contribución entregado</th><th>CPA test (7d)</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Set 7 Contenedores (#1005)</td><td class="num">$10.035</td><td class="num">≈ $32.799</td><td><span class="pill warn">CPA &gt; contribución</span></td></tr>
+          <tr><td>Carrito 3 Niveles (#1006)</td><td class="num">$19.437–$30.186</td><td class="num">≈ $155.650</td><td><span class="pill warn">CPA &gt; contribución</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:.7rem 0 0; font-size:.86rem; color:var(--ink-faint);">Esperado a n=1 compra por SKU — no es alarma, pero el gate P0 sigue sin un SKU rentable.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Gate P0</h2></div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Ventas Shopify</div><div class="v num">2 / 10</div><span class="pill pending">Pendiente</span></div>
+      <div class="stat"><div class="k">SKU con CPA &lt; contribución</div><div class="v num">0 / 8</div><span class="pill pending">Pendiente</span></div>
+      <div class="stat"><div class="k">Tier-B</div><div class="v">Disponible ≥20 uds</div><span class="pill ok">OK</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Rechazo COD</h2><span class="tag">30 días trailing</span></div>
+    <div class="prose"><p>Despachos completados hasta ahora: <strong>0</strong> (ambos pedidos reales siguen sin fulfillment, sin guía generada). Rechazo no evaluable todavía (0/0) — primeros despachos previstos martes/jueves según runbook, una vez confirmados los pedidos pendientes.</p></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Qué se hizo de forma autónoma</h2></div>
+    <div class="prose">
+      <p>Repo GitHub estaba vacío (0 commits) al iniciar — se reconstruyó <code>ops/STATE.md</code> desde el metaobject Shopify y se comprometió.</p>
+      <p>Identidad verificada OK (Shopify "Ordo" / Meta 2057622331817617 "ORDO HOGAR", activa). Los 3 breakers (STOP-GASTO, STOP-CLICS, AVISO-80) se revisaron: ninguno disparado, campaña sigue ACTIVE, no se requirió pausa vía API.</p>
+      <p>Pull semanal Shopify + Meta a nivel cuenta / campaña / anuncio. Se detectó el backstop de fulfillment vencido en 2 pedidos reales — sin acción de escritura (requiere confirmación humana por WhatsApp), se generó alerta en el checklist. Ningún cambio de precios, eliminaciones, gasto o activación.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>La objeción más fuerte y por qué avanzo igual</h2></div>
+    <div class="prose objection">
+      <div class="row"><span class="k">Recomendación</span>No tocar la campaña ni agregar presupuesto pese a la aceleración del gasto; dejarla correr hasta que se agote el presupuesto o llegue el día 7, lo que ocurra primero.</div>
+      <div class="row"><span class="k">Objeción más fuerte</span>El presupuesto se agotará 2–3 días antes de lo planeado, dejando menos tiempo/señal para el veredicto — se podría argumentar inyectar presupuesto ahora para "completar" los 7 días de aprendizaje.</div>
+      <div class="row"><span class="k">Por qué avanza igual</span>T-0 es explícitamente sólo este monto ($350.000); cualquier tranche adicional es decisión de sábado con números, nunca un tap rápido. Agregar dinero ahora, sin cumplir siquiera el gate P0 (2/10 ventas), sería exactamente la intervención que prohíbe la regla de oro de días 1–7. Si el presupuesto se agota primero, esa información es válida en sí misma.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Watchdog de costo de herramientas</h2></div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Releasit (COD forms)</div><div class="v num">5 pedidos / mes</div><div class="band">gatillo Premium: 50 · tope gratis: 60</div></div>
+      <div class="stat"><div class="k">Monitor JUNK (LPV/ATC)</div><div class="v" style="font-size:1rem;">No evaluable</div><div class="band">5 días seguidos sin datos del conector</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Checklist siguiente</h2><span class="tag">máx 6 ítems · máx 30 min</span></div>
+    <div class="checklist">
+
+      <div class="task">
+        <div class="head"><span class="num-badge">1</span><span class="title">Confirmar los 2 pedidos con backstop vencido</span><span class="chip phone">celular</span></div>
+        <dl>
+          <dt>Por qué</dt><dd>#1005 (Nini, Contenedores $79.900, Barranquilla) ~25h sin fulfillment; #1006 (Cindy Lorena, Carrito $129.900, Lérida-Tolima) ~23h. Ambos superan el backstop de 12h.</dd>
+          <dt>Pasos</dt><dd>WhatsApp Ordo (+57 300 808 8806) → confirmar → comprar a Castaño (+57 313 554 3628) → empacar + guía Coordinadora → marcar fulfillment en Shopify.</dd>
+          <dt>Tiempo</dt><dd>15 min</dd>
+          <dt>Texto listo</dt><dd class="script">"Hola! Soy de Ordo Hogar. Quiero confirmar tu pedido de [producto] para coordinar el envío a [dirección] esta semana. ¿Me confirmas por aquí?"</dd>
+          <dt>Hecho cuando</dt><dd>Ambos pedidos con fulfillment/tracking en Shopify, o respuesta del cliente registrada.</dd>
+        </dl>
+      </div>
+
+      <div class="task">
+        <div class="head"><span class="num-badge">2</span><span class="title">Nota: el presupuesto se agota antes del día 7</span><span class="chip pc">PC</span></div>
+        <dl>
+          <dt>Por qué</dt><dd>Al ritmo actual (~$77.900/día) el gasto llega a $350.000 en ~1 día más (≈12-jul), no el día 7 (14/15-jul).</dd>
+          <dt>Pasos</dt><dd>Sin acción ahora (regla de oro). Tener presente que el próximo veredicto puede llegar con presupuesto agotado, no con 7 días completos.</dd>
+          <dt>Tiempo</dt><dd>5 min (lectura)</dd>
+          <dt>Hecho cuando</dt><dd>Situación entendida; sin cambios hasta agotar presupuesto o llegar al día 7.</dd>
+        </dl>
+      </div>
+
+      <div class="task">
+        <div class="head"><span class="num-badge">3</span><span class="title">Sin decisión de tranche todavía</span><span class="chip pc">PC</span></div>
+        <dl>
+          <dt>Por qué</dt><dd>Gate P0 (10 ventas) en 2/10; toda decisión de tranche espera al gate o al veredicto del día 7.</dd>
+          <dt>Costo de retraso</dt><dd>Ninguno esta semana — se sigue acumulando evidencia real sin decisión pendiente.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>Sin ítems de semanas anteriores (primer run semanal completo del operador). Fuente canónica: <code>dashboard/scorecard.md</code>.</footer>
+
+</div>
