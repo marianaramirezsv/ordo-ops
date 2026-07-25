@@ -1,7 +1,7 @@
-# ALERTA: pedido #1008 sin fulfillment >12h (critico: ~12,6 dias)
+# ALERTA: pedido #1008 sin fulfillment >12h (critico: ~13,7 dias)
 
 - Pedido: #1008
-- Creado: 2026-07-11T20:15:27Z (hace ~12d15h a las 2026-07-24T12:10:51Z)
+- Creado: 2026-07-11T20:15:27Z (hace ~13d16h a las 2026-07-25T12:06:24Z)
 - Estado: PENDING (normal COD), UNFULFILLED
 - Cliente: Patricia
 - Telefono: +573108948887
@@ -10,7 +10,7 @@
 - Total: $79.900 COP
 
 ## Nota de la rutina
-Este pulse corre en una rama git nueva y aislada cada dia (ver ops/STATE.md); este archivo de alerta se recrea aqui porque no persiste entre ramas, aunque ya se genero en pulses anteriores (07-22, 07-23). Direccion de envio dice "Reclamar en oficina" - confirmar con la clienta punto de recogida exacto (oficina de transportadora en Ayapel) antes de generar guia. El pedido lleva casi 13 dias sin fulfillment y sigue empeorando dia a dia.
+Reportado consistentemente desde 07-16; ahora casi 14 dias sin despachar. Direccion de envio dice "Reclamar en oficina" - confirmar con la clienta punto de recogida exacto (oficina de transportadora en Ayapel) antes de generar guia.
 
 ## Runbook
 1. Shopify push ya sono (canal primario) - esta rutina es el backstop porque paso el limite de 12h, por mucho.

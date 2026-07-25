@@ -1,7 +1,7 @@
-# ALERTA: pedido #1007 sin fulfillment >12h (critico: ~12,7 dias)
+# ALERTA: pedido #1007 sin fulfillment >12h (critico: ~13,7 dias)
 
 - Pedido: #1007
-- Creado: 2026-07-11T18:40:56Z (hace ~12d17h a las 2026-07-24T12:10:51Z)
+- Creado: 2026-07-11T18:40:56Z (hace ~13d17h a las 2026-07-25T12:06:24Z)
 - Estado: PENDING (normal COD), UNFULFILLED
 - Cliente: Catherine González
 - Telefono: +573122526945
@@ -10,7 +10,7 @@
 - Total: $129.900 COP
 
 ## Nota de la rutina
-Este pulse corre en una rama git nueva y aislada cada dia (ver ops/STATE.md); este archivo de alerta se recrea aqui porque no persiste entre ramas, aunque ya se genero en pulses anteriores (07-22, 07-23). El pedido lleva casi 13 dias sin fulfillment y sigue empeorando dia a dia.
+Reportado consistentemente desde 07-16; ahora casi 14 dias sin despachar.
 
 ## Runbook
 1. Shopify push ya sono (canal primario) - esta rutina es el backstop porque paso el limite de 12h, por mucho.
