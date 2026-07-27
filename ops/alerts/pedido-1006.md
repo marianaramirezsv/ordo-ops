@@ -1,7 +1,7 @@
-# ALERTA: pedido #1006 sin fulfillment >12h
+# ALERTA: pedido #1006 sin fulfillment >12h (CRITICO: ~17 dias)
 
 - Pedido: #1006
-- Creado: 2026-07-10T12:28:47Z (hace ~23.6h a las 2026-07-11T12:04:44Z)
+- Creado: 2026-07-10T12:28:47Z (hace ~16d23h a las 2026-07-27T12:16:44Z)
 - Estado: PENDING (normal COD), UNFULFILLED
 - Cliente: Cindy Lorena
 - Telefono: +573114497700
@@ -10,7 +10,7 @@
 - Total: $129.900 COP
 
 ## Runbook
-1. Shopify push ya sono (canal primario) - esta rutina es el backstop porque paso el limite de 12h.
+1. Shopify push ya sono (canal primario) - esta rutina es el backstop porque paso el limite de 12h, y lleva ya mas de 2 semanas.
 2. Confirmar pedido con Cindy Lorena por WhatsApp oficial Ordo.
 3. Comprar producto a Castano.
 4. Empacar + generar guia Coordinadora.
