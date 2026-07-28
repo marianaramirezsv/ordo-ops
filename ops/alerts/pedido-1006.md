@@ -1,5 +1,7 @@
 # ALERTA: pedido #1006 sin fulfillment >12h
 
+**ESCALACION 2026-07-28T12:28:13Z: este pedido sigue UNFULFILLED ~432h (~18 dias) despues. La rutina SI ha corrido a diario desde entonces (via el metaobject Shopify, ver NOTA DE INFRAESTRUCTURA en ops/STATE.md) y ya lo ha alertado repetidamente en sesiones anteriores. Revisar si ya se despacho por fuera del sistema; si no, tratar como maxima prioridad.**
+
 - Pedido: #1006
 - Creado: 2026-07-10T12:28:47Z (hace ~23.6h a las 2026-07-11T12:04:44Z)
 - Estado: PENDING (normal COD), UNFULFILLED
