@@ -1,5 +1,7 @@
 # ALERTA: pedido #1005 sin fulfillment >12h
 
+**ESCALACION 2026-07-30T12:09:17Z: sigue UNFULFILLED, ~20d1h desde creacion (el mas antiguo de los 4 pedidos reales). Ver `pedidos-atrasados-2026-07-30.md` para el consolidado.**
+
 - Pedido: #1005
 - Creado: 2026-07-10T10:30:09Z (hace ~25.6h a las 2026-07-11T12:04:44Z)
 - Estado: PENDING (normal COD), UNFULFILLED
