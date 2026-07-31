@@ -1,5 +1,7 @@
 # ALERTA: pedido #1006 sin fulfillment >12h
 
+**ESCALACION 2026-07-31T12:07:06Z: sigue UNFULFILLED, ~20d23h desde creacion. Ver `pedidos-atrasados-2026-07-31.md` para el consolidado.**
+
 - Pedido: #1006
 - Creado: 2026-07-10T12:28:47Z (hace ~23.6h a las 2026-07-11T12:04:44Z)
 - Estado: PENDING (normal COD), UNFULFILLED
